@@ -26,7 +26,7 @@ tc.apply_theme()
 dwd = pd.read_pickle(tc.THIS_DIR / "_cache" / "dwd.pkl")
 
 # ---------------------------------------------------------------- 1 站台表初识
-print("=" * 60, "\n1 站台表初识\n", "=" * 60)
+print( "站台表初识\n")
 has_stand = dwd[dwd["ORIGIN_STAND"].notna()].copy()
 stand_trips = has_stand["ORIGIN_STAND"].astype(int).value_counts()
 print(f"站台总数 {len(stand_trips)}；有站台记录的趟次 {len(has_stand):,}")
@@ -35,8 +35,8 @@ print(f"\n每站台发车趟次：中位 {stand_trips.median():.0f}，"
       f"最多 {stand_trips.max()}（{stand_trips.idxmax()} 号），最少 {stand_trips.min()}")
 
 # ---------------------------------------------------------------- 2 行程关联站台
-print("\n" + "=" * 60, "\n2 行程关联站台\n", "=" * 60)
-# 类比信令关联基站：按 CALL_TYPE 看能否关联到站台
+print("行程关联站台\n")
+# 按 CALL_TYPE 看能否关联到站台
 by_type = dwd.groupby("CALL_TYPE").apply(
     lambda g: pd.Series({
         "趟次数": len(g),
@@ -48,7 +48,7 @@ overall = dwd["ORIGIN_STAND"].notna().mean()
 print(f"\n全量站台关联率 {overall:.1%}（A 型为调度呼叫、本无站台，属正常）")
 
 # ---------------------------------------------------------------- 3 站台定位（反推坐标）
-print("\n" + "=" * 60, "\n3 站台定位（用首点中位数反推）\n", "=" * 60)
+print("站台定位（用首点中位数反推）\n")
 stand_xy = (has_stand.assign(STAND=has_stand["ORIGIN_STAND"].astype(int))
             .groupby("STAND").agg(
                 lng=("lng0", "median"), lat=("lat0", "median"),
@@ -59,7 +59,7 @@ print(f"定位站台 {len(stand_xy)} 个；离散度中位 {stand_xy['首点离�
 print(stand_xy.sort_values("发车趟次", ascending=False).head(8).to_string())
 
 # ---------------------------------------------------------------- 4 点落面：1km 网格
-print("\n" + "=" * 60, "\n4 点落面：1km 网格\n", "=" * 60)
+print("点落面：1km 网格\n")
 LAT0 = 41.15
 KM_LAT = 1 / 111.0
 KM_LNG = 1 / (111.32 * np.cos(np.radians(LAT0)))
@@ -81,7 +81,7 @@ dwd.to_pickle(tc.THIS_DIR / "_cache" / "dwd.pkl")
 print("\n维度表 dim_stand / 网格 dwd 已更新")
 
 # ---------------------------------------------------------------- 5 站台间距 KDTree
-print("\n" + "=" * 60, "\n5 站台间距（KDTree）\n", "=" * 60)
+print("站台间距（KDTree）\n")
 xy = stand_xy[["lng", "lat"]].to_numpy()
 x_m = np.radians(xy[:, 0]) * 111320 * np.cos(np.radians(LAT0))
 y_m = np.radians(xy[:, 1]) * 110540

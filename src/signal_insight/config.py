@@ -54,7 +54,7 @@ THEME = os.environ.get("SIGNAL_THEME", "default")
 UTC_OFFSET_HOURS = 8
 ANALYSIS_DAY = "2018-10-03"
 SOURCE_NOTE = "数据来源：沈阳移动信令样本(脱敏，2018年国庆)"
-AUTHOR = "高帅龙2428324009"
+AUTHOR = "高帅龙"
 
 def load_settings(path=None) -> dict:
     p = SETTINGS_PATH if path is None else path

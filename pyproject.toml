@@ -1,12 +1,12 @@
 [project]
-name = "signal-insight"
-version = "0.1.0"
-description = "用于快速构建和分析信令数据"
+name = "shenyang-signal-insight"
+version = "0.2.0"
+description = "沈阳国庆信令客流洞察：数据清洗、空间分析与可视化工具包"
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }
-authors = [{ name = "Azurekite", email = "sx12101184@qq.com" }]
-keywords = ["信令数据分析", "pandas", "matplotlib", "teaching"]
+authors = [{ name = "高帅龙", email = "GSL@3583310277.qq.com" }]
+keywords = ["信令数据分析", "沈阳", "客流洞察", "pandas", "matplotlib"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Operating System :: OS Independent",

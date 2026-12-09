@@ -28,7 +28,7 @@ raw = tc.load_raw()
 N0 = len(raw)
 
 # ---------------------------------------------------------------- 完整性
-print("=" * 60, "\n完整性：字段缺失率\n", "=" * 60)
+print("完整性：字段缺失率\n", 60)
 miss = pd.DataFrame({
     "字段": ["TRIP_ID", "CALL_TYPE", "ORIGIN_CALL", "ORIGIN_STAND", "TAXI_ID",
             "TIMESTAMP", "DAY_TYPE", "MISSING_DATA", "POLYLINE"],
@@ -48,7 +48,7 @@ print(f"\nA 型 {len(raw[raw.CALL_TYPE=='A']):,} 趟中 ORIGIN_CALL 仍缺 {a_ca
       f"B/C 型 ORIGIN_STAND 缺 {bc_stand_miss}（C 型可无站台）")
 
 # ---------------------------------------------------------------- 规范性
-print("\n" + "=" * 60, "\n规范性\n", "=" * 60)
+print("规范性\n")
 print("CALL_TYPE 取值：", raw["CALL_TYPE"].value_counts().to_dict())
 print("DAY_TYPE 取值 ：", raw["DAY_TYPE"].value_counts().to_dict())
 print("MISSING_DATA  ：", raw["MISSING_DATA"].value_counts().to_dict())
