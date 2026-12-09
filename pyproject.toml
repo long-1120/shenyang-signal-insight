@@ -5,7 +5,7 @@ description = "沈阳国庆信令客流洞察：数据清洗、空间分析与�
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }
-authors = [{ name = "高帅龙", email = "GSL@3583310277.qq.com" }]
+authors = [{ name = "高帅龙", email = "3583310277@qq.com" }]
 keywords = ["信令数据分析", "沈阳", "客流洞察", "pandas", "matplotlib"]
 classifiers = [
     "Programming Language :: Python :: 3",
