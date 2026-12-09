@@ -31,3 +31,6 @@ markdown/
 
 # ── 分析过程的缓存与临时产物（可重新生成，不进仓库）────
 *.pkl
+
+# 临时 notebook
+Untitled*.ipynb
