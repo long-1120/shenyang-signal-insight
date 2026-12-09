@@ -55,6 +55,19 @@ python -m pytest --run-smoke     # 额外跑 data/signal.db 的对账测试
 
 CI 在每次推送时自动执行 `python -m pytest`，见 `.github/workflows/tests.yml`。
 
+## 项目来源与分工
+
+本项目起源于信令数据分析教学项目 [Azure1210/signal-insight](https://github.com/Azure1210/signal-insight)（原始版权 © 2026 Azurekite，MIT），在此基础上继续开发并整理发布。
+
+我在其中的工作：
+
+- **D7 西塔访客分析**：访客识别口径、停留时长筛选条件、到访时段与来源地分析，以及每小时商圈停留人数
+- **出租车轨迹类比分析**：`taxi_analysis` 子项目的方法对照与实现
+- **D07 / D08 参数与标签**：统一访客口径标签，补齐配置参数
+- **仓库整理与发布**：文档结构、许可证、CI、缓存与临时产物清理
+
+其余模块（D1–D6 基础分析与清洗、`src/signal_insight/` 与 `viz/` 工具包、工程规范文档）由原作者完成。完整分工可直接查看提交历史。
+
 ## 数据与合规
 
 - `data/` 与任何明细行都不进版本库，`.gitignore` 已排除 `*.db`、`*.csv`、缓存与出图
