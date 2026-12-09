@@ -29,3 +29,9 @@ __pycache__/
 Thumbs.db
 
 markdown/
+
+# ── 分析过程的缓存与临时产物（可重新生成，不进仓库）────
+taxi_analysis/_cache/
+taxi_analysis/_tmp/
+taxi_analysis/image/
+*.pkl
