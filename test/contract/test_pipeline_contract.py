@@ -8,8 +8,8 @@
 # @Description: pipeline.run_day 的端到端契约测试。
 """pipeline.run_day 的端到端契约测试。
 
-对调用方的承诺：给定符合契约的 ODS 表，产出的四张表
-（dwd_signal / dim_cell / dim_hotspot / etl_log）结构与内容正确；
+对调用方的承诺：给定符合契约的 ODS 表，产出的明细层/维表/汇总层表
+（dwd_signal / dim_cell / dim_hotspot / dws_stay / etl_log）结构与内容正确；
 同一天重跑幂等；返回的日志 DataFrame 就是写进 etl_log 的那份。
 """
 import sqlite3
@@ -23,10 +23,12 @@ from ods_schema import (DIM_CELL_COLS, DIM_HOTSPOT_COLS, DWD_SIGNAL_COLS,
                         ODS_DISTRICT_COLS, ODS_SIGNAL_COLS)
 
 DAY = "2018-10-03"
-# run_day 的实际执行顺序：write_dim_cell 在 build_dim_hotspot 之前
-# （write_dim_hotspot 的参数 build_dim_hotspot(...) 要到调用那一刻才求值）
-EXPECTED_STEPS = ["extract_ods", "clean_signal", "write_dwd", "build_dim_cell",
-                  "write_dim_cell", "build_dim_hotspot", "write_dim_hotspot"]
+# run_day 的实际执行顺序（D07 增加停留识别后共 10 步）：
+# write_dim_cell 在 build_dim_hotspot 之前（write_dim_hotspot 的参数要到调用那一刻才求值），
+# 停留识别在热点之后（build_stay 需要热点中心和边界）。
+EXPECTED_STEPS = ["extract_ods", "clean_signal", "write_dwd", "read_polygons",
+                  "build_dim_cell", "write_dim_cell", "build_dim_hotspot",
+                  "write_dim_hotspot", "build_stay", "write_dws_stay"]
 
 
 def test_ods_schema_contract(ods_con):

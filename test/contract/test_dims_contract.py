@@ -43,7 +43,7 @@ def test_dim_hotspot_contract(ods_con):
         "imsi": [f"u{i}" for i in range(4)],
         "lac_cell": ["16789-4708"] + ["16888-4701"] * 3,   # 站点 1 有 1 个用户、站点 2 有 3 个
     })
-    hp = dims.build_dim_hotspot(dwd_df, dim)
+    hp = dims.build_dim_hotspot(dwd_df, dim, top_n=5, name="西塔", radius_m=500)
     assert list(hp.columns) == DIM_HOTSPOT_COLS
     assert len(hp) == 1
     assert isinstance(hp["lng"].iloc[0], float) and isinstance(hp["lat"].iloc[0], float)

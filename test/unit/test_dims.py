@@ -85,7 +85,7 @@ def make_dwd_and_cell():
 
 
 def test_hotspot_is_weighted_average():
-    hp = dims.build_dim_hotspot(*make_dwd_and_cell(), top_n=2)
+    hp = dims.build_dim_hotspot(*make_dwd_and_cell(), top_n=2, name="西塔", radius_m=500)
     assert len(hp) == 1
     assert hp["lng"].iloc[0] == pytest.approx((100.0 * 1 + 110.0 * 3) / 4)
     assert hp["lat"].iloc[0] == pytest.approx((30.0 * 1 + 31.0 * 3) / 4)
@@ -102,13 +102,21 @@ def test_hotspot_top_n_truncates():
         "lng": [100.0, 200.0, 300.0],
         "lat": [0.0, 0.0, 0.0],
     })
-    hp = dims.build_dim_hotspot(dwd, cell, top_n=2)
+    hp = dims.build_dim_hotspot(dwd, cell, top_n=2, name="西塔", radius_m=500)
     # 用户数 3、2 的两个站点进 top，用户数 1 的被截掉
     assert hp["lng"].iloc[0] == pytest.approx((100.0 * 3 + 200.0 * 2) / 5)
     assert "前 2" in hp["依据"].iloc[0]
 
 
-def test_hotspot_defaults():
-    hp = dims.build_dim_hotspot(*make_dwd_and_cell())
+def test_hotspot_uses_given_name_and_radius():
+    """name / radius_m 由 settings.yaml 传入（AGENTS.md 第 8 条：业务数字不进代码）。"""
+    hp = dims.build_dim_hotspot(*make_dwd_and_cell(), top_n=2, name="西塔", radius_m=800)
     assert hp["name"].iloc[0] == "西塔"
-    assert hp["radius_m"].iloc[0] == 500
+    assert hp["radius_m"].iloc[0] == 800
+
+
+def test_settings_hotspot_keys_match_function_kwargs():
+    """流水线包装层是 `build_dim_hotspot(df, dim, **settings["hotspot"])`，
+    yaml 的键必须和函数参数一一对上，否则跑流水线才炸——这里提前拦。"""
+    from signal_insight import config
+    assert set(config.load_settings()["hotspot"]) == {"name", "top_n", "radius_m"}

@@ -19,7 +19,9 @@ def test_find_project_root_hits_marker():
 
 def test_project_root_contains_package_and_data():
     assert (config.PROJECT_ROOT / "src" / "signal_insight").is_dir()
-    assert (config.PROJECT_ROOT / "data").is_dir()
+    # data/ 不入版本库（.gitignore 排除），clone 后本来就没有；
+    # 这里只验 DATA_DIR 确实挂在项目根下，不要求目录已存在，否则 CI 上必挂。
+    assert config.DATA_DIR == config.PROJECT_ROOT / "data"
 
 
 def test_find_project_root_missing_marker_raises(tmp_path, monkeypatch):
